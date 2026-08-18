@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 
 interface Certification {
-  id: number;
+  certification_id: number;
   [key: string]: any;
 }
 function Certification() {
@@ -68,7 +68,7 @@ function Certification() {
             <div className="grid gap-4">
               {certifications.map((cert, index) => (
                 <div
-                  key={`cert-${cert.id}-${index}`}
+                  key={`cert-${cert.certification_id}-${index}`}
                   className="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow"
                 >
                   <div className="grid grid-cols-1 md:grid-cols-[180px_1fr]">
@@ -96,7 +96,7 @@ function Certification() {
                           if (key === 'certification_image_path') return null;
                           
                           return (
-                            <div key={`${cert.id}-${key}`} className="text-sm">
+                            <div key={`${cert.certification_id}-${key}`} className="text-sm">
                               <span className="font-medium text-zinc-700 dark:text-zinc-300 capitalize">
                                 {key.replace(/_/g, ' ')}:
                               </span>{' '}
